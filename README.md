@@ -1,6 +1,6 @@
 # Atlas Warrior – site officiel
 
-Site de l'événement Atlas Warrior, course d'obstacles étudiante à Casablanca (1re édition, 17-19 juin 2027, dates à confirmer, Parc de la Ligue arabe).
+Site de l'événement Atlas Warrior, course d'obstacles à Casablanca, ouverte aux hommes et aux femmes (1re édition, 17-19 juin 2027, dates à confirmer, Parc de la Ligue arabe).
 
 - Site statique : `index.html`, `assets/css/style.css`, `assets/js/main.js`
 - Hébergement : Cloudflare Pages, déployé automatiquement à chaque modification de la branche `main`

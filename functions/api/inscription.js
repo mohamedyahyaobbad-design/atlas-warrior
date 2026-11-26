@@ -52,7 +52,6 @@ export async function onRequestPost({ request, env }) {
   if (formule !== 'spectateur') {
     if (!SEXES.includes(data.sexe)) errors.push('sexe');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date_naissance)) errors.push('date_naissance');
-    if (!data.universite) errors.push('universite');
     if (!TAILLES.includes(data.taille_tshirt)) errors.push('taille_tshirt');
     if (!NIVEAUX.includes(data.niveau)) errors.push('niveau');
     if (form.get('reglement') !== 'oui') errors.push('reglement');

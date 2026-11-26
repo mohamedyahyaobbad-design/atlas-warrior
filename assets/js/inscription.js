@@ -9,7 +9,7 @@ function update() {
   participant.forEach((el) => {
     el.hidden = isSpectateur;
     el.querySelectorAll('input, select').forEach((f) => {
-      if (f.name !== 'filiere') f.required = !isSpectateur;
+      if (f.name !== 'universite' && f.name !== 'ville') f.required = !isSpectateur;
     });
   });
   equipe.hidden = formule !== 'equipe';

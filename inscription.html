@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inscription – Atlas Warrior 2027</title>
-  <meta name="description" content="Pré-inscris-toi à Atlas Warrior, la course d'obstacles étudiante à Casablanca : solo, équipe universitaire ou spectateur.">
+  <meta name="description" content="Pré-inscris-toi à Atlas Warrior, la course d'obstacles de Casablanca : solo, équipe ou spectateur.">
   <meta name="theme-color" content="#0B0B0B">
   <link rel="icon" type="image/png" href="assets/img/monogramme-aw.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,8 +38,8 @@
       <form class="form" action="/api/inscription" method="post" novalidate>
         <fieldset class="formules">
           <legend>Ta formule</legend>
-          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong>Solo étudiant</strong>[PRIX] DH</span></label>
-          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong>Équipe universitaire</strong>[PRIX] DH · 4 à 5 étudiants</span></label>
+          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong>Solo</strong>[PRIX] DH</span></label>
+          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong>Équipe</strong>[PRIX] DH</span></label>
           <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong>Spectateur</strong>[PRIX] DH</span></label>
         </fieldset>
 
@@ -65,8 +65,7 @@
               </select>
             </div>
             <div class="field"><label for="date_naissance">Date de naissance *</label><input id="date_naissance" name="date_naissance" type="date" autocomplete="bday" required></div>
-            <div class="field"><label for="universite">Université / école *</label><input id="universite" name="universite" placeholder="Ex. : Université Hassan II, ENCG…" required></div>
-            <div class="field"><label for="filiere">Filière</label><input id="filiere" name="filiere"></div>
+            <div class="field"><label for="universite">Club, entreprise ou école</label><input id="universite" name="universite" placeholder="Facultatif"></div>
             <div class="field"><label for="taille_tshirt">Taille de t-shirt *</label>
               <select id="taille_tshirt" name="taille_tshirt" required>
                 <option value="">Choisir…</option>
@@ -89,7 +88,7 @@
           <div class="field"><label for="nom_equipe">Nom de l'équipe *</label><input id="nom_equipe" name="nom_equipe"></div>
           <div class="field"><label for="membres_equipe">Membres de l'équipe *</label>
             <textarea id="membres_equipe" name="membres_equipe" rows="4" placeholder="Un membre par ligne : prénom, nom, e-mail"></textarea>
-            <p class="hint">Tu es le capitaine. Ajoute 3 à 4 coéquipiers de la même université.</p>
+            <p class="hint">Tu es le capitaine de l'équipe. Ajoute tes coéquipiers.</p>
           </div>
         </fieldset>
 
@@ -99,7 +98,7 @@
             <select id="comment_connu" name="comment_connu">
               <option value="">Choisir…</option>
               <option>Instagram</option><option>TikTok</option><option>Facebook</option>
-              <option>Mon université</option><option>Un ami</option><option>Autre</option>
+              <option>Mon club ou mon école</option><option>Un ami</option><option>Autre</option>
             </select>
           </div>
           <div class="field"><label for="message">Une question ? (facultatif)</label><textarea id="message" name="message" rows="3"></textarea></div>
