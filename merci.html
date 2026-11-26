@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merci ! – Atlas Warrior 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/png" href="assets/img/monogramme-aw.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/monogramme-aw.png" alt="" width="48" height="42">
+      <span>Atlas Warrior</span>
+    </a>
+  </header>
+  <main class="section">
+    <div class="container center merci">
+      <h1 class="form-title">Bienvenue chez les <span class="red">Warriors</span><span id="prenom"></span> !</h1>
+      <p class="muted-lg">Ta pré-inscription est bien enregistrée. L'équipe Atlas Warrior te contactera par e-mail ou WhatsApp pour le paiement et la confirmation de ta place.</p>
+      <p class="muted-lg">En attendant, entraîne-toi et parles-en à ton université : chaque Warrior compte pour le classement !</p>
+      <a class="btn btn-red btn-lg" href="index.html">Retour au site</a>
+    </div>
+  </main>
+  <script>
+    const p = new URLSearchParams(location.search).get('prenom');
+    if (p) document.getElementById('prenom').textContent = ', ' + p.slice(0, 40);
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription – Atlas Warrior 2027</title>
+  <meta name="description" content="Pré-inscris-toi à Atlas Warrior, la course d'obstacles étudiante à Casablanca : solo, équipe universitaire ou spectateur.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/png" href="assets/img/monogramme-aw.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/monogramme-aw.png" alt="" width="48" height="42">
+      <span>Atlas Warrior</span>
+    </a>
+    <a class="btn btn-outline" href="index.html">← Retour au site</a>
+  </header>
+
+  <main id="contenu" class="section">
+    <div class="container form-wrap">
+      <div class="form-intro">
+        <span class="badge badge-green">17 · 18 · 19 juin 2027</span>
+        <h1 class="form-title">Inscription</h1>
+        <p>Remplis le formulaire pour réserver ta place. C'est une <strong>pré-inscription</strong> : l'équipe Atlas Warrior te contactera ensuite par e-mail ou WhatsApp pour le paiement et la confirmation.</p>
+      </div>
+
+      <div id="erreur" class="alert" role="alert" hidden>
+        Certains champs sont manquants ou incorrects. Vérifie les champs en rouge et réessaie.
+      </div>
+
+      <form class="form" action="/api/inscription" method="post" novalidate>
+        <fieldset class="formules">
+          <legend>Ta formule</legend>
+          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong>Solo étudiant</strong>[PRIX] DH</span></label>
+          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong>Équipe universitaire</strong>[PRIX] DH · 4 à 5 étudiants</span></label>
+          <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong>Spectateur</strong>[PRIX] DH</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tes informations</legend>
+          <div class="grid-2">
+            <div class="field"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
+            <div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" autocomplete="family-name" required></div>
+            <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="telephone">Téléphone (WhatsApp) *</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+            <div class="field"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="participant">
+          <legend>Infos participant</legend>
+          <div class="grid-2">
+            <div class="field"><label for="sexe">Catégorie *</label>
+              <select id="sexe" name="sexe" required>
+                <option value="">Choisir…</option>
+                <option value="femme">Femme</option>
+                <option value="homme">Homme</option>
+              </select>
+            </div>
+            <div class="field"><label for="date_naissance">Date de naissance *</label><input id="date_naissance" name="date_naissance" type="date" autocomplete="bday" required></div>
+            <div class="field"><label for="universite">Université / école *</label><input id="universite" name="universite" placeholder="Ex. : Université Hassan II, ENCG…" required></div>
+            <div class="field"><label for="filiere">Filière</label><input id="filiere" name="filiere"></div>
+            <div class="field"><label for="taille_tshirt">Taille de t-shirt *</label>
+              <select id="taille_tshirt" name="taille_tshirt" required>
+                <option value="">Choisir…</option>
+                <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </div>
+            <div class="field"><label for="niveau">Ton niveau *</label>
+              <select id="niveau" name="niveau" required>
+                <option value="">Choisir…</option>
+                <option value="debutant">Débutant</option>
+                <option value="intermediaire">Intermédiaire</option>
+                <option value="confirme">Confirmé</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="equipe" hidden>
+          <legend>Ton équipe</legend>
+          <div class="field"><label for="nom_equipe">Nom de l'équipe *</label><input id="nom_equipe" name="nom_equipe"></div>
+          <div class="field"><label for="membres_equipe">Membres de l'équipe *</label>
+            <textarea id="membres_equipe" name="membres_equipe" rows="4" placeholder="Un membre par ligne : prénom, nom, e-mail"></textarea>
+            <p class="hint">Tu es le capitaine. Ajoute 3 à 4 coéquipiers de la même université.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pour finir</legend>
+          <div class="field"><label for="comment_connu">Comment as-tu connu Atlas Warrior ?</label>
+            <select id="comment_connu" name="comment_connu">
+              <option value="">Choisir…</option>
+              <option>Instagram</option><option>TikTok</option><option>Facebook</option>
+              <option>Mon université</option><option>Un ami</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">Une question ? (facultatif)</label><textarea id="message" name="message" rows="3"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+          <label class="check participant"><input type="checkbox" name="reglement" value="oui"> <span>J'accepte le règlement de la course et je certifie être apte à la pratique sportive. *</span></label>
+          <label class="check"><input type="checkbox" name="consentement" value="oui" required> <span>J'accepte que mes données soient utilisées par Atlas Warrior pour gérer mon inscription, conformément à la loi 09-08. *</span></label>
+        </fieldset>
+
+        <button class="btn btn-red btn-lg" type="submit">Valider ma pré-inscription</button>
+        <p class="hint">* Champs obligatoires</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span>Dépasse tes limites à Casablanca</span></p>
+    <p>© 2027 Atlas Warrior</p>
+  </footer>
+
+  <script src="assets/js/inscription.js" defer></script>
+</body>
+</html>
