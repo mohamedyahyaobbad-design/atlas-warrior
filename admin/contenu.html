@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contenu du site – Back-office Atlas Warrior</title>
+  <link rel="icon" type="image/png" href="/assets/img/monogramme-aw.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/admin/"><img src="/assets/img/monogramme-aw.png" alt="" width="48" height="42"><span>Back-office</span></a>
+    <nav class="admin-nav" aria-label="Back-office">
+      <a href="/admin/">Inscriptions &amp; sponsors</a>
+      <a href="/admin/contenu" aria-current="page">Contenu du site</a>
+    </nav>
+    <div class="admin-user">
+      <span id="user"></span>
+      <a class="btn btn-outline" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button id="logout" class="btn btn-outline" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="content-intro">
+      <h1 class="admin-title">Contenu du site</h1>
+      <p class="hint">Modifie les textes, les prix, le programme, les sponsors et les images, puis clique sur <strong>Enregistrer</strong>. Les changements sont en ligne immédiatement.</p>
+      <p id="updated" class="hint"></p>
+    </div>
+    <form id="content-form" class="content-form" novalidate>
+      <div id="sections"></div>
+      <div class="save-bar">
+        <p id="save-status" role="status" class="hint"></p>
+        <button class="btn btn-red btn-lg" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/admin/assets/contenu.js" defer></script>
+</body>
+</html>

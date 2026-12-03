@@ -1,3 +1,4 @@
+import { loadContent } from '../_lib/content.js';
 // Reçoit le formulaire d'inscription et l'enregistre dans la base D1 (binding DB).
 const FORMULES = ['solo', 'equipe', 'spectateur'];
 const SEXES = ['femme', 'homme'];
@@ -15,6 +16,10 @@ function back(url, params) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const content = await loadContent(env);
+  if (!content.inscriptions_ouvertes) {
+    return Response.redirect(new URL('/inscription', request.url).toString(), 303);
+  }
   const form = await request.formData();
 
   // Anti-spam : ce champ est invisible pour les humains.

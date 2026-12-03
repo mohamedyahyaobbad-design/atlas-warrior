@@ -194,3 +194,14 @@ p { margin: 0; }
 .tier-officiel .tier-name:hover { background: #E8232A; }
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .field-label { font-weight: 600; font-size: 15px; }
+
+/* Contenu géré par le back-office */
+.sponsor-logo { display: flex; align-items: center; justify-content: center; min-height: 96px; background: #F5F5F5; border-radius: 6px; padding: 12px; color: var(--noir); font-weight: 700; text-decoration: none; }
+.sponsor-logo img { max-height: 72px; width: auto; object-fit: contain; }
+a.placeholder { text-decoration: none; }
+a.placeholder:hover { border-color: var(--rouge); color: var(--blanc); }
+.map.has-image { border: 0; padding: 0; min-height: 0; }
+.map.has-image img { width: 100%; border-radius: 6px; }
+.social a { color: var(--gris-2); }
+.social a:hover { color: var(--blanc); }
+.alert.closed { font-size: 18px; line-height: 1.6; }

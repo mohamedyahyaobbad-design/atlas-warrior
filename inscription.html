@@ -31,6 +31,7 @@
         <p>Remplis le formulaire pour réserver ta place. C'est une <strong>pré-inscription</strong> : l'équipe Atlas Warrior te contactera ensuite par e-mail ou WhatsApp pour le paiement et la confirmation.</p>
       </div>
 
+      <div data-cms-closed>
       <div id="erreur" class="alert" role="alert" hidden>
         Certains champs sont manquants ou incorrects. Vérifie les champs en rouge et réessaie.
       </div>
@@ -38,9 +39,9 @@
       <form class="form" action="/api/inscription" method="post" novalidate>
         <fieldset class="formules">
           <legend>Ta formule</legend>
-          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong>Solo</strong>[PRIX] DH</span></label>
-          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong>Équipe</strong>[PRIX] DH</span></label>
-          <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong>Spectateur</strong>[PRIX] DH</span></label>
+          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong data-cms="formule_solo_nom">Solo</strong><span data-cms="formule_solo_prix">[PRIX] DH</span></span></label>
+          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong data-cms="formule_equipe_nom">Équipe</strong><span data-cms="formule_equipe_prix">[PRIX] DH</span></span></label>
+          <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong data-cms="formule_spectateur_nom">Spectateur</strong><span data-cms="formule_spectateur_prix">[PRIX] DH</span></span></label>
         </fieldset>
 
         <fieldset>
@@ -110,11 +111,12 @@
         <button class="btn btn-red btn-lg" type="submit">Valider ma pré-inscription</button>
         <p class="hint">* Champs obligatoires</p>
       </form>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span>Dépasse tes limites à Casablanca</span></p>
+    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span data-cms="footer_slogan">Dépasse tes limites à Casablanca</span></p>
     <p>© 2027 Atlas Warrior</p>
   </footer>
 
