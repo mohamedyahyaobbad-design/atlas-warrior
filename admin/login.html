@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion – Back-office Atlas Warrior</title>
+  <link rel="icon" type="image/png" href="/assets/img/monogramme-aw.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-box">
+    <img src="/assets/img/monogramme-aw.png" alt="" width="64" height="56">
+    <h1>Back-office</h1>
+    <p class="hint">Espace réservé à l'équipe Atlas Warrior.</p>
+    <form id="login" class="form">
+      <div class="field"><label for="username">Identifiant</label><input id="username" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <p id="msg" class="alert" role="alert" hidden></p>
+      <button class="btn btn-red" type="submit">Se connecter</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      msg.hidden = true;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-AW-Admin': '1' },
+        body: JSON.stringify({ username: e.target.username.value, password: e.target.password.value }),
+      });
+      if (res.ok) { location.href = '/admin/'; return; }
+      const data = await res.json().catch(() => ({}));
+      msg.textContent = data.error || 'Connexion impossible.';
+      msg.hidden = false;
+    });
+  </script>
+</body>
+</html>

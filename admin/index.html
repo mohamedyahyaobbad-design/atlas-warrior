@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Back-office – Atlas Warrior</title>
+  <link rel="icon" type="image/png" href="/assets/img/monogramme-aw.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/admin/"><img src="/assets/img/monogramme-aw.png" alt="" width="48" height="42"><span>Back-office</span></a>
+    <div class="admin-user">
+      <span id="user"></span>
+      <a class="btn btn-outline" href="/" target="_blank" rel="noopener">Voir le site</a>
+      <button id="logout" class="btn btn-outline" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="admin-tabs" role="tablist" aria-label="Données">
+      <button role="tab" data-type="inscriptions" aria-selected="true">Inscriptions <span class="count" data-count="inscriptions">–</span></button>
+      <button role="tab" data-type="sponsors" aria-selected="false">Sponsors <span class="count" data-count="sponsors">–</span></button>
+    </div>
+
+    <section class="admin-stats" id="stats" aria-label="Statistiques"></section>
+
+    <div class="admin-toolbar">
+      <div class="field"><label for="search">Rechercher</label><input id="search" type="search" placeholder="Nom, e-mail, téléphone, entreprise…"></div>
+      <div class="field"><label for="filter-statut">Statut</label><select id="filter-statut"><option value="">Tous</option></select></div>
+      <div class="field"><label for="filter-group" id="filter-group-label">Formule</label><select id="filter-group"><option value="">Toutes</option></select></div>
+      <a id="export" class="btn btn-red" href="/api/admin/export?type=inscriptions">Exporter en Excel (CSV)</a>
+    </div>
+
+    <p id="status" class="hint" role="status"></p>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/admin/assets/admin.js" defer></script>
+</body>
+</html>
