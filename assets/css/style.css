@@ -188,5 +188,9 @@ p { margin: 0; }
 /* Niveaux de sponsoring */
 .tiers { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .tier { display: flex; flex-direction: column; gap: 10px; }
-.tier-name { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; background: #1E1E1E; padding: 10px; border-radius: 4px; }
+.tier-name { display: block; text-decoration: none; color: var(--blanc); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; background: #1E1E1E; padding: 10px; border-radius: 4px; }
 .tier-officiel .tier-name { background: var(--rouge); color: #fff; }
+.tier-name:hover { background: #2A2A2A; }
+.tier-officiel .tier-name:hover { background: #E8232A; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.field-label { font-weight: 600; font-size: 15px; }

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devenir sponsor – Atlas Warrior 2027</title>
+  <meta name="description" content="Associez votre marque à Atlas Warrior, la course d'obstacles de Casablanca (17-19 juin 2027) : partenaire officiel, Gold, Silver ou Bronze.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/png" href="assets/img/monogramme-aw.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/monogramme-aw.png" alt="" width="48" height="42">
+      <span>Atlas Warrior</span>
+    </a>
+    <a class="btn btn-outline" href="index.html#sponsors">← Retour au site</a>
+  </header>
+
+  <main id="contenu" class="section">
+    <div class="container form-wrap">
+      <div class="form-intro">
+        <span class="badge badge-green">Du 17 au 19 juin 2027 · Casablanca</span>
+        <h1 class="form-title">Devenir <span class="red">sponsor</span></h1>
+        <p>Associez votre marque à <strong>Atlas Warrior</strong>, la course d'obstacles du Parc de la Ligue arabe : trois jours d'événement, la course, la remise des trophées et une soirée artistique. Laissez-nous vos coordonnées, notre équipe vous envoie le <strong>dossier de sponsoring</strong> et vous recontacte.</p>
+      </div>
+
+      <div id="erreur" class="alert" role="alert" hidden>
+        Certains champs sont manquants ou incorrects. Vérifiez les champs en rouge et réessayez.
+      </div>
+
+      <form class="form" action="/api/sponsor" method="post" novalidate>
+        <fieldset class="formules">
+          <legend>Niveau de partenariat souhaité</legend>
+          <label class="choice"><input type="radio" name="niveau" value="officiel"><span><strong>Partenaire officiel</strong>Visibilité maximale</span></label>
+          <label class="choice"><input type="radio" name="niveau" value="gold"><span><strong>Gold</strong>[CONTREPARTIES]</span></label>
+          <label class="choice"><input type="radio" name="niveau" value="silver"><span><strong>Silver</strong>[CONTREPARTIES]</span></label>
+          <label class="choice"><input type="radio" name="niveau" value="bronze"><span><strong>Bronze</strong>[CONTREPARTIES]</span></label>
+          <label class="choice"><input type="radio" name="niveau" value="a-definir" checked><span><strong>À définir ensemble</strong>On en discute</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre entreprise</legend>
+          <div class="grid-2">
+            <div class="field"><label for="entreprise">Nom de l'entreprise *</label><input id="entreprise" name="entreprise" autocomplete="organization" required></div>
+            <div class="field"><label for="secteur">Secteur d'activité</label><input id="secteur" name="secteur" placeholder="Ex. : sport, boissons, banque…"></div>
+            <div class="field"><label for="site_entreprise">Site web</label><input id="site_entreprise" name="site_entreprise" type="url" placeholder="https://"></div>
+            <div class="field"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Personne à contacter</legend>
+          <div class="grid-2">
+            <div class="field"><label for="contact_nom">Nom et prénom *</label><input id="contact_nom" name="contact_nom" autocomplete="name" required></div>
+            <div class="field"><label for="fonction">Fonction</label><input id="fonction" name="fonction" autocomplete="organization-title" placeholder="Ex. : responsable marketing"></div>
+            <div class="field"><label for="email">E-mail professionnel *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="telephone">Téléphone *</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Votre projet</legend>
+          <div class="field">
+            <p class="field-label">Type de partenariat envisagé</p>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="types_partenariat" value="financier"> <span>Financier</span></label>
+              <label class="check"><input type="checkbox" name="types_partenariat" value="en-nature"> <span>En nature (produits, matériel, services)</span></label>
+              <label class="check"><input type="checkbox" name="types_partenariat" value="mediatique"> <span>Médiatique</span></label>
+              <label class="check"><input type="checkbox" name="types_partenariat" value="stand"> <span>Stand ou activation sur place</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="budget">Budget indicatif</label>
+            <select id="budget" name="budget">
+              <option value="">Je préfère ne pas le préciser</option>
+              <option value="moins-20k">Moins de 20 000 DH</option>
+              <option value="20k-50k">20 000 à 50 000 DH</option>
+              <option value="50k-100k">50 000 à 100 000 DH</option>
+              <option value="plus-100k">Plus de 100 000 DH</option>
+              <option value="a-discuter">À discuter</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">Votre message</label><textarea id="message" name="message" rows="4" placeholder="Vos objectifs, vos idées d'activation, vos questions…"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+          <label class="check"><input type="checkbox" name="consentement" value="oui" required> <span>J'accepte que ces informations soient utilisées par Atlas Warrior pour traiter ma demande de partenariat, conformément à la loi 09-08. *</span></label>
+        </fieldset>
+
+        <button class="btn btn-red btn-lg" type="submit">Envoyer ma demande</button>
+        <p class="hint">* Champs obligatoires</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span>Dépasse tes limites à Casablanca</span></p>
+    <p>© 2027 Atlas Warrior</p>
+  </footer>
+
+  <script src="assets/js/sponsor.js" defer></script>
+</body>
+</html>
