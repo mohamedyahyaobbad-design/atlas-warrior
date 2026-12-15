@@ -20,6 +20,7 @@ export const SCHEMA = [
     { key: 'contact_email', label: 'E-mail de contact', type: 'text' },
     { key: 'instagram', label: 'Lien Instagram', type: 'url' },
     { key: 'tiktok', label: 'Lien TikTok', type: 'url' },
+    { key: 'facebook', label: 'Lien Facebook', type: 'url' },
     { key: 'footer_slogan', label: 'Slogan du pied de page', type: 'text' },
   ] },
   { id: 'hero', title: 'Accueil (haut de page)', fields: [
@@ -115,7 +116,8 @@ export const DEFAULTS = {
   seo_description: "Atlas Warrior, la course d'obstacles urbaine de Casablanca : 4 jours à la Place Nevada du 15 au 18 octobre 2027. Compétition hommes et femmes, Warrior Open, Kids Warrior, challenge entreprises et village ouvert à tous.",
   contact_email: '',
   instagram: 'https://www.instagram.com/atlas.warrior1/',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@atlaswarrior_',
+  facebook: 'https://www.facebook.com/share/1HLWjVCTfm/',
   footer_slogan: 'No limits. No excuses. Just warriors.',
   hero_badge1: 'Édition 2027 · 4 jours',
   hero_badge2: 'Obstacle race · Casablanca',
@@ -267,10 +269,14 @@ export const LISTS = {
     `<figure class="gallery-item"><img src="${esc(g.image)}" alt="${esc(g.legende)}" loading="lazy" decoding="async"></figure>`).join(''),
   galerie_apercu: (c) => LISTS.galerie({ ...c, galerie: c.galerie.filter((g) => g.image).slice(0, 3) }),
   social: (c) => {
-    const parts = [];
-    if (safeUrl(c.instagram)) parts.push(`<a href="${esc(safeUrl(c.instagram))}" target="_blank" rel="noopener">Instagram</a>`);
-    if (safeUrl(c.tiktok)) parts.push(`<a href="${esc(safeUrl(c.tiktok))}" target="_blank" rel="noopener">TikTok</a>`);
-    if (c.contact_email) parts.push(`<a href="mailto:${esc(c.contact_email)}">${esc(c.contact_email)}</a>`);
-    return parts.join(' · ') || 'Atlas Warrior';
+    const icons = {
+      instagram: ['Instagram', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>'],
+      tiktok: ['TikTok', '<path fill="currentColor" d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.3c-1.5 0-2.9-.4-4-1.2v6.5a5.6 5.6 0 1 1-5.6-5.6l.9.1v3.3a2.3 2.3 0 1 0 1.5 2.2V3h3.2z"/>'],
+      facebook: ['Facebook', '<path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.4 2 9.6 4.7 9.6 6.4v2.1H7V12h2.6v10H14V12h3.1l.5-3.5H14z"/>'],
+    };
+    const parts = Object.entries(icons).filter(([k]) => safeUrl(c[k])).map(([k, [label, svg]]) =>
+      `<a class="social-icon" href="${esc(safeUrl(c[k]))}" target="_blank" rel="noopener" aria-label="Atlas Warrior sur ${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`);
+    if (c.contact_email) parts.push(`<a class="social-mail" href="mailto:${esc(c.contact_email)}">${esc(c.contact_email)}</a>`);
+    return parts.join('') || 'Atlas Warrior';
   },
 };

@@ -260,3 +260,8 @@ a.placeholder:hover { border-color: var(--rouge); color: var(--blanc); }
 .gallery-3 { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .gallery-3 .gallery-item { margin: 0; }
 .gallery-3 .gallery-item img { aspect-ratio: 4 / 3; object-fit: cover; height: 100%; }
+.social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.social-icon { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A3A; display: inline-flex; align-items: center; justify-content: center; color: var(--blanc); transition: background .2s, border-color .2s; }
+.social-icon svg { width: 20px; height: 20px; }
+.social-icon:hover { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.social-mail { color: var(--gris-2); }

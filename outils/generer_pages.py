@@ -80,7 +80,7 @@ FOOTER = '''
       </nav>
     </div>
     <div class="footer-bottom">
-      <p class="social" data-cms-list="social"></p>
+      <div class="social" data-cms-list="social"></div>
       <p>© 2027 Atlas Warrior</p>
     </div>
   </footer>
