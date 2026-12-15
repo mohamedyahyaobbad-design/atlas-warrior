@@ -265,6 +265,7 @@ export const LISTS = {
   }).join(''),
   galerie: (c) => c.galerie.filter((g) => g.image).map((g) =>
     `<figure class="gallery-item"><img src="${esc(g.image)}" alt="${esc(g.legende)}" loading="lazy" decoding="async"></figure>`).join(''),
+  galerie_apercu: (c) => LISTS.galerie({ ...c, galerie: c.galerie.filter((g) => g.image).slice(0, 3) }),
   social: (c) => {
     const parts = [];
     if (safeUrl(c.instagram)) parts.push(`<a href="${esc(safeUrl(c.instagram))}" target="_blank" rel="noopener">Instagram</a>`);

@@ -7,3 +7,9 @@ Site de l'événement Atlas Warrior, course d'obstacles à Casablanca, ouverte a
 - Charte graphique : Rouge Atlas #D71920, Vert Maroc #006233, Noir Volcan #0B0B0B, Blanc Neige #F5F5F5 ; Bebas Neue (titres) et Montserrat (textes)
 
 Les textes entre crochets ([PRIX], [HEURE], [XX]…) sont à remplacer par les informations définitives.
+
+## Pages
+
+Accueil (`/`), Le concept (`/concept`), Programme (`/programme`), Formules (`/formules`), Accès (`/acces`), Sponsors (`/sponsors`), Inscription (`/inscription`), Devenir sponsor (`/devenir-sponsor`), back-office (`/admin`).
+
+Les pages publiques sont générées par `outils/generer_pages.py` (gabarit commun), puis `node outils/bake.mjs *.html` y inscrit le contenu par défaut. En ligne, le contenu vient du back-office.
