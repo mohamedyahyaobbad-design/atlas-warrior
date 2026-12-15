@@ -6,3 +6,7 @@ compatibility_date = "2026-11-26"
 binding = "DB"
 database_name = "atlas-warrior-inscriptions"
 database_id = "a0e9e080-cf45-4607-b7f7-efb234633bb8"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "0c38b418902b4929af3f6e350441d465"

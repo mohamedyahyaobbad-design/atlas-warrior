@@ -29,6 +29,20 @@ function markDirty() {
   $('save-status').textContent = 'Modifications non enregistrées.';
 }
 
+// Réduit les grandes images (2000 px maximum, WEBP) pour un site rapide.
+async function compress(file) {
+  if (file.type === 'image/gif' || file.size < 350 * 1024) return file;
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+  if (!blob || blob.size >= file.size) return file;
+  return new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' });
+}
+
 function imageField(field, get, set) {
   const id = 'f' + (++uid);
   const preview = el('img', { alt: '', class: 'img-preview' });
@@ -44,9 +58,10 @@ function imageField(field, get, set) {
   input.addEventListener('change', async () => {
     const file = input.files[0];
     if (!file) return;
-    status.textContent = 'Envoi de l\'image…';
+    status.textContent = 'Préparation de l\'image…';
     const fd = new FormData();
-    fd.append('file', file);
+    try { fd.append('file', await compress(file)); } catch { fd.append('file', file); }
+    status.textContent = 'Envoi de l\'image…';
     try {
       const data = await api('/api/admin/upload', { method: 'POST', body: fd });
       set(data.url);
@@ -61,7 +76,7 @@ function imageField(field, get, set) {
   return el('div', { class: 'field' },
     el('label', { for: id }, field.label),
     el('div', { class: 'image-field' }, preview, empty, el('div', { class: 'image-actions' }, input, remove, status)),
-    el('p', { class: 'hint' }, 'PNG, JPG, WEBP ou GIF, 1,5 Mo maximum.')
+    el('p', { class: 'hint' }, 'PNG, JPG, WEBP ou GIF. Les grandes images sont réduites automatiquement.')
   );
 }
 
