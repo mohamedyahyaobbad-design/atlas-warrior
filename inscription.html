@@ -26,7 +26,7 @@
   <main id="contenu" class="section">
     <div class="container form-wrap">
       <div class="form-intro">
-        <span class="badge badge-green">17 · 18 · 19 juin 2027</span>
+        <span class="badge badge-green">15 – 18 octobre 2027 · Place Nevada</span>
         <h1 class="form-title">Inscription</h1>
         <p>Remplis le formulaire pour réserver ta place. C'est une <strong>pré-inscription</strong> : l'équipe Atlas Warrior te contactera ensuite par e-mail ou WhatsApp pour le paiement et la confirmation.</p>
       </div>
@@ -39,9 +39,9 @@
       <form class="form" action="/api/inscription" method="post" novalidate>
         <fieldset class="formules">
           <legend>Ta formule</legend>
-          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong data-cms="formule_solo_nom">Solo</strong><span data-cms="formule_solo_prix">[PRIX] DH</span></span></label>
-          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong data-cms="formule_equipe_nom">Équipe</strong><span data-cms="formule_equipe_prix">[PRIX] DH</span></span></label>
-          <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong data-cms="formule_spectateur_nom">Spectateur</strong><span data-cms="formule_spectateur_prix">[PRIX] DH</span></span></label>
+          <label class="choice"><input type="radio" name="formule" value="solo" checked><span><strong data-cms="formule_solo_nom">Athlète</strong><span data-cms="formule_solo_prix">[PRIX] DH</span></span></label>
+          <label class="choice"><input type="radio" name="formule" value="equipe"><span><strong data-cms="formule_equipe_nom">Challenge entreprises</strong><span data-cms="formule_equipe_prix">[PRIX] DH</span></span></label>
+          <label class="choice"><input type="radio" name="formule" value="spectateur"><span><strong data-cms="formule_spectateur_nom">Village &amp; Warrior Open</strong><span data-cms="formule_spectateur_prix">Gratuit</span></span></label>
         </fieldset>
 
         <fieldset>
@@ -85,11 +85,11 @@
         </fieldset>
 
         <fieldset class="equipe" hidden>
-          <legend>Ton équipe</legend>
-          <div class="field"><label for="nom_equipe">Nom de l'équipe *</label><input id="nom_equipe" name="nom_equipe"></div>
+          <legend>Ton équipe d'entreprise</legend>
+          <div class="field"><label for="nom_equipe">Nom de l'entreprise / de l'équipe *</label><input id="nom_equipe" name="nom_equipe"></div>
           <div class="field"><label for="membres_equipe">Membres de l'équipe *</label>
             <textarea id="membres_equipe" name="membres_equipe" rows="4" placeholder="Un membre par ligne : prénom, nom, e-mail"></textarea>
-            <p class="hint">Tu es le capitaine de l'équipe. Ajoute tes coéquipiers.</p>
+            <p class="hint">Tu es le capitaine de l'équipe. Ajoute tes coéquipiers pour le relais.</p>
           </div>
         </fieldset>
 
@@ -116,7 +116,7 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span data-cms="footer_slogan">Dépasse tes limites à Casablanca</span></p>
+    <p class="footer-brand"><img src="assets/img/monogramme-aw.png" alt="" width="40" height="35"><span data-cms="footer_slogan">No limits. No excuses. Just warriors.</span></p>
     <p>© 2027 Atlas Warrior</p>
   </footer>
 
