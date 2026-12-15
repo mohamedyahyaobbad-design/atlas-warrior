@@ -7,7 +7,7 @@
   <meta name="description" data-cms-content="seo_description" content="Atlas Warrior, la course d&#39;obstacles urbaine de Casablanca : 4 jours à la Place Nevada du 15 au 18 octobre 2027. Compétition hommes et femmes, Warrior Open, Kids Warrior, challenge entreprises et village ouvert à tous.">
   <meta property="og:title" data-cms-content="seo_titre" content="Atlas Warrior – Course d&#39;obstacles urbaine à Casablanca | 15-18 octobre 2027">
   <meta property="og:description" data-cms-content="seo_description" content="Atlas Warrior, la course d&#39;obstacles urbaine de Casablanca : 4 jours à la Place Nevada du 15 au 18 octobre 2027. Compétition hommes et femmes, Warrior Open, Kids Warrior, challenge entreprises et village ouvert à tous.">
-  <meta property="og:image" content="/assets/img/logo-atlas-warrior-noir.png">
+  <meta property="og:image" content="https://atlas-warrior.pages.dev/assets/img/visuels/og-image.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0B0B0B">
   <link rel="icon" type="image/png" href="/assets/img/monogramme-aw.png">
@@ -47,6 +47,7 @@
     </button>
     <nav id="menu" class="nav" aria-label="Menu principal">
       <a href="#concept">Le concept</a>
+      <a href="#galerie">Galerie</a>
       <a href="#epreuves">Épreuves</a>
       <a href="#programme">Programme</a>
       <a href="#formules">Formules</a>
@@ -57,7 +58,7 @@
   </header>
 
   <main id="contenu">
-    <section id="accueil" class="hero">
+    <section id="accueil" class="hero hero-photo" data-cms-bg="hero_fond" style="--hero-bg: url('/assets/img/visuels/hero-mur-nuit.jpg')">
       <span class="deco deco-tl" aria-hidden="true"></span>
       <span class="deco deco-br" aria-hidden="true"></span>
       <div class="container hero-grid">
@@ -83,9 +84,6 @@
             <a class="btn btn-outline btn-lg" href="/inscription?formule=equipe" data-cms="hero_bouton2">Inscrire mon équipe</a>
           </div>
         </div>
-        <div class="hero-logo">
-          <img src="/assets/img/logo-atlas-warrior-noir.png" data-cms-src="hero_logo" alt="Logo Atlas Warrior : deux athlètes en course au-dessus de l'Atlas, étoile marocaine" width="535" height="356">
-        </div>
       </div>
     </section>
 
@@ -100,7 +98,15 @@
       </div>
     </section>
 
-    <section id="epreuves" class="section section-tight">
+    <section id="galerie" class="section section-tight">
+      <div class="container">
+        <h2 data-cms="galerie_titre">L&#39;ambiance Atlas Warrior</h2>
+        <p class="section-lead" data-cms="galerie_texte">Murs, cordes, poutres et haies en plein cœur de Casablanca : un avant-goût de ce qui t&#39;attend. Visuels d&#39;illustration.</p>
+        <div class="gallery" data-cms-list="galerie"><figure class="gallery-item"><img src="/assets/img/visuels/parcours-place.jpg" alt="Des warriors franchissent un mur incliné et un filet de cordes devant le public, au centre de Casablanca" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/corde-scene.jpg" alt="Un athlète grimpe à la corde devant la scène du village" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/haies-casa.jpg" alt="Un athlète saute une haie en bois sur le parcours" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/mur-nuit.jpg" alt="Les warriors s&#39;entraident pour franchir le mur incurvé en soirée" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/poutres-equilibre.jpg" alt="Une athlète et un athlète sur les poutres d&#39;équilibre" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/corde-nuit.jpg" alt="Une athlète monte à la corde sous les projecteurs" loading="lazy" decoding="async"></figure><figure class="gallery-item"><img src="/assets/img/visuels/mur-gros-plan.jpg" alt="Un athlète concentré passe au-dessus d&#39;un mur en bois" loading="lazy" decoding="async"></figure></div>
+      </div>
+    </section>
+
+    <section id="epreuves" class="section">
       <div class="container">
         <h2 data-cms="epreuves_titre">Les épreuves</h2>
         <ul class="icons" data-cms-list="epreuves"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4a2 2 0 1 0 0.01 0M7 21l3-6 3 2v4M10 15l1-5 4 2 3-1M6 12l3-3h3"/></svg>Course</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M6 20V9h12v11M6 13h12M9 5l3-2 3 2"/></svg>Obstacle</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M8 4v4M16 4v4M8 8a4 4 0 0 0 8 0M12 12v5M9 21l3-4 3 4"/></svg>Suspension</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21l7-17 9 17M9 14h2M12 10h2M10 18h3"/></svg>Escalade</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M5 8v8M8 6v12M16 6v12M19 8v8M8 12h8"/></svg>Force</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5l3 2M9 2h6M12 2v3M12 22a8 8 0 1 0 0.01 0"/></svg>Endurance</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a3 3 0 1 0 0.01 0M16 7a3 3 0 1 0 0.01 0M3 21v-3a5 5 0 0 1 10 0v3M11 21v-3a5 5 0 0 1 10 0v3"/></svg>Mixte</li></ul>

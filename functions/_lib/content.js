@@ -33,7 +33,15 @@ export const SCHEMA = [
     { key: 'hero_lieu', label: 'Lieu', type: 'text' },
     { key: 'hero_bouton1', label: 'Bouton rouge', type: 'text' },
     { key: 'hero_bouton2', label: 'Bouton blanc', type: 'text' },
-    { key: 'hero_logo', label: 'Logo (image)', type: 'image' },
+    { key: 'hero_fond', label: 'Image de fond (photo ou visuel)', type: 'image' },
+  ] },
+  { id: 'galerie', title: 'Galerie de visuels', fields: [
+    { key: 'galerie_titre', label: 'Titre de la section', type: 'text' },
+    { key: 'galerie_texte', label: 'Texte sous le titre', type: 'text' },
+    { key: 'galerie', label: 'Images', type: 'list', item: [
+      { key: 'image', label: 'Image', type: 'image' },
+      { key: 'legende', label: 'Description (pour Google et l\'accessibilité)', type: 'text' },
+    ] },
   ] },
   { id: 'stats', title: 'Chiffres clés (bande rouge)', fields: [
     { key: 'stats', label: 'Chiffres', type: 'list', item: [
@@ -119,7 +127,18 @@ export const DEFAULTS = {
   hero_lieu: 'Place Nevada, Casablanca',
   hero_bouton1: "Je m'inscris",
   hero_bouton2: 'Inscrire mon équipe',
-  hero_logo: '/assets/img/logo-atlas-warrior-noir.png',
+  hero_fond: '/assets/img/visuels/hero-mur-nuit.jpg',
+  galerie_titre: "L'ambiance Atlas Warrior",
+  galerie_texte: "Murs, cordes, poutres et haies en plein cœur de Casablanca : un avant-goût de ce qui t'attend. Visuels d'illustration.",
+  galerie: [
+    { image: '/assets/img/visuels/parcours-place.jpg', legende: "Des warriors franchissent un mur incliné et un filet de cordes devant le public, au centre de Casablanca" },
+    { image: '/assets/img/visuels/corde-scene.jpg', legende: 'Un athlète grimpe à la corde devant la scène du village' },
+    { image: '/assets/img/visuels/haies-casa.jpg', legende: 'Un athlète saute une haie en bois sur le parcours' },
+    { image: '/assets/img/visuels/mur-nuit.jpg', legende: "Les warriors s'entraident pour franchir le mur incurvé en soirée" },
+    { image: '/assets/img/visuels/poutres-equilibre.jpg', legende: "Une athlète et un athlète sur les poutres d'équilibre" },
+    { image: '/assets/img/visuels/corde-nuit.jpg', legende: 'Une athlète monte à la corde sous les projecteurs' },
+    { image: '/assets/img/visuels/mur-gros-plan.jpg', legende: 'Un athlète concentré passe au-dessus d\'un mur en bois' },
+  ],
   stats: [
     { valeur: '4 jours', label: "d'animation au centre-ville" },
     { valeur: '8 obstacles', label: 'sur un parcours de 70 m' },
@@ -244,6 +263,8 @@ export const LISTS = {
       : `<a class="placeholder" href="/devenir-sponsor?niveau=${key}">Votre logo ici</a>`;
     return `<div class="tier${key === 'officiel' ? ' tier-officiel' : ''}"><a class="tier-name" href="/devenir-sponsor?niveau=${key}">${name}</a>${logos}</div>`;
   }).join(''),
+  galerie: (c) => c.galerie.filter((g) => g.image).map((g) =>
+    `<figure class="gallery-item"><img src="${esc(g.image)}" alt="${esc(g.legende)}" loading="lazy" decoding="async"></figure>`).join(''),
   social: (c) => {
     const parts = [];
     if (safeUrl(c.instagram)) parts.push(`<a href="${esc(safeUrl(c.instagram))}" target="_blank" rel="noopener">Instagram</a>`);

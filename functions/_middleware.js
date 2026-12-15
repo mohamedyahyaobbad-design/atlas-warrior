@@ -22,6 +22,10 @@ export async function onRequest(context) {
       const v = c[el.getAttribute('data-cms-src')];
       if (v) el.setAttribute('src', v);
     } })
+    .on('[data-cms-bg]', { element: (el) => {
+      const v = c[el.getAttribute('data-cms-bg')];
+      if (v && /^\/(media|assets)\/[\w./-]+$/.test(v)) el.setAttribute('style', `--hero-bg: url('${v}')`);
+    } })
     .on('[data-cms-content]', { element: (el) => el.setAttribute('content', String(c[el.getAttribute('data-cms-content')] ?? '')) })
     .on('[data-cms-hide-if-empty]', { element: (el) => { if (!c[el.getAttribute('data-cms-hide-if-empty')]) el.remove(); } })
     .on('[data-cms-img]', { element: (el) => {
