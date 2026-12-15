@@ -265,3 +265,17 @@ a.placeholder:hover { border-color: var(--rouge); color: var(--blanc); }
 .social-icon svg { width: 20px; height: 20px; }
 .social-icon:hover { background: var(--rouge); border-color: var(--rouge); color: #fff; }
 .social-mail { color: var(--gris-2); }
+/* Icônes réseaux sociaux en couleurs officielles, bien visibles */
+.site-footer { background: #161616; }
+.social-icon { width: 48px; height: 48px; border: 0; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); transition: transform .2s, filter .2s; }
+.social-icon svg { width: 22px; height: 22px; }
+.social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.social-facebook { background: #1877F2; }
+.social-tiktok { background: #fff; color: #000; box-shadow: -2px -2px 0 #25F4EE inset, 2px 2px 0 #FE2C55 inset, 0 2px 8px rgba(0,0,0,.4); }
+.social-icon:hover { transform: translateY(-3px) scale(1.06); filter: brightness(1.1); background-color: inherit; }
+.social-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.social-facebook:hover { background: #1877F2; }
+.social-tiktok:hover { background: #fff; color: #000; }
+@media (prefers-reduced-motion: reduce) { .social-icon:hover { transform: none; } }
+.social a.social-icon, .social a.social-icon:hover { color: #fff; }
+.social a.social-tiktok, .social a.social-tiktok:hover { color: #000; }

@@ -275,7 +275,7 @@ export const LISTS = {
       facebook: ['Facebook', '<path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.4 2 9.6 4.7 9.6 6.4v2.1H7V12h2.6v10H14V12h3.1l.5-3.5H14z"/>'],
     };
     const parts = Object.entries(icons).filter(([k]) => safeUrl(c[k])).map(([k, [label, svg]]) =>
-      `<a class="social-icon" href="${esc(safeUrl(c[k]))}" target="_blank" rel="noopener" aria-label="Atlas Warrior sur ${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`);
+      `<a class="social-icon social-${k}" href="${esc(safeUrl(c[k]))}" target="_blank" rel="noopener" aria-label="Atlas Warrior sur ${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`);
     if (c.contact_email) parts.push(`<a class="social-mail" href="mailto:${esc(c.contact_email)}">${esc(c.contact_email)}</a>`);
     return parts.join('') || 'Atlas Warrior';
   },
